@@ -1,0 +1,57 @@
+<%- include("partials/navbar") %>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Picsum Image Generator</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+ <h1>🎨 Interactive Image Generator</h1>
+
+<div class="controls">
+
+  <button id="newImageBtn">Generate New Image</button>
+
+  <label class="toggle">
+    <input type="checkbox" id="grayscaleToggle">
+    <span class="slider"></span>
+    Grayscale
+  </label>
+
+  <label class="toggle">
+    <input type="checkbox" id="blurToggle">
+    <span class="slider"></span>
+    Blur
+  </label>
+
+  <div id="blurControl" style="display:none;">
+    <label>Blur Level (1-5)</label>
+    <input type="range" min="1" max="5" value="3" id="blurValue">
+  </div>
+
+  <div class="size-control">
+  <label>Width:</label>
+  <input type="number" id="imgWidth" value="500" min="100" max="1000">
+
+  <label>Height:</label>
+  <input type="number" id="imgHeight" value="400" min="100" max="1000">
+
+  <button id="applySizeBtn">Apply Size</button>
+</div>
+
+</div>
+
+<div class="image-container">
+  <img 
+    id="mainImage"
+    src="https://picsum.photos/id/<%= image.id %>/500/400"
+    data-id="<%= image.id %>"
+  >
+</div>
+
+<script src="/js/filters.js"></script>
+<script src="/js/darkmode.js"></script>
+</body>
+</html>

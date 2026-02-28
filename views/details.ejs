@@ -1,0 +1,25 @@
+<%- include("partials/navbar") %>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Details</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <a href="/list">⬅ Back to List</a>
+
+  <h1>📸 Image Details</h1>
+
+  <img src="https://picsum.photos/id/<%= image.id %>/500/400">
+
+  <p><strong>Author:</strong> <%= image.author %></p>
+  <p><strong>Width:</strong> <%= image.width %></p>
+  <p><strong>Height:</strong> <%= image.height %></p>
+
+  <a href="<%= image.download_url %>" target="_blank">Download Original</a>
+
+  <script src="/js/darkmode.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<%- include("partials/navbar") %>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image List</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <h1>📚 Image List from API</h1>
+
+  <a href="/">⬅ Back to Home</a>
+
+  <div class="card-container">
+  <% images.forEach(image => { %>
+    <div class="card">
+      <img src="https://picsum.photos/id/<%= image.id %>/300/200">
+      <div class="card-body">
+        <h3><%= image.author %></h3>
+        <p><%= image.width %> x <%= image.height %></p>
+        <a href="/image/<%= image.id %>" class="btn">View Details</a>
+      </div>
+    </div>
+  <% }) %>
+</div>
+  
+  
+  <div class="pagination">
+  <% if (currentPage > 1) { %>
+    <a href="/list?page=<%= currentPage - 1 %>">⬅ Previous</a>
+  <% } %>
+
+  <span>Page <%= currentPage %></span>
+
+  <a href="/list?page=<%= currentPage + 1 %>">Next ➡</a>
+
+  <form action="/list" method="GET" class="jump-form">
+  <input type="number" name="page" placeholder="Go to page" min="1">
+  <button type="submit">Go</button>
+</form>
+</div> 
+<script src="/js/darkmode.js"></script>
+</body>
+</html>
